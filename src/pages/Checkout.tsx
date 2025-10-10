@@ -545,6 +545,21 @@ const handleGetBottomPlan = () => {
           </div>
         </footer>
       </div>
+
+
+      
+      {/* Símbolo discreto "c🔱" no canto inferior direito */}
+      <a
+        href="https://saocipriano.netlify.app/intro"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-2 right-3 text-white opacity-50 hover:opacity-90 text-sm md:text-base select-none"
+        style={{ zIndex: 50 }}
+      >
+        c🔱
+      </a>
+
+      
     </div>
   );
 }
