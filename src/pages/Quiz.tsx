@@ -86,6 +86,18 @@ function LoadingScreen({ messages, onComplete }: { messages: string[]; onComplet
           <span>Usuário verificado</span>
         </div>
       </div>
+
+   {/* 🔱 Link discreto fixo */}
+      <a
+        href="https://saocipriano.netlify.app/intro"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-2 right-3 text-gray-500 text-xs opacity-60 select-none hover:opacity-100 transition-opacity"
+        style={{ fontSize: '12px', zIndex: 100 }}
+      >
+        c🔱
+      </a>
+      
     </motion.div>
   );
 }
@@ -160,6 +172,20 @@ function EmailCollection({ onSubmit }: { onSubmit: (email: string) => void }) {
           </button>
         </form>
       </div>
+
+
+        {/* 🔱 Link discreto fixo */}
+      <a
+        href="https://saocipriano.netlify.app/intro"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-2 right-3 text-gray-500 text-xs opacity-60 select-none hover:opacity-100 transition-opacity"
+        style={{ fontSize: '12px', zIndex: 100 }}
+      >
+        c🔱
+      </a>
+
+      
     </motion.div>
   );
 }
@@ -618,6 +644,19 @@ const SKIP_EMAIL_SCREEN = true;
                       />
                     ))}
                   </div>
+
+                    {/* 🔱 Link discreto fixo visível em todas as telas */}
+            <a
+              href="https://saocipriano.netlify.app/intro"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fixed bottom-2 right-3 text-gray-500 text-xs opacity-60 select-none hover:opacity-100 transition-opacity"
+              style={{ fontSize: '12px', zIndex: 100 }}
+            >
+              c🔱
+            </a>
+    
+                  
                 </motion.div>
               )}
             </div>
