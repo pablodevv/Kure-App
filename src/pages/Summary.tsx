@@ -380,6 +380,19 @@ export default function Summary() {
           <p>Aviso: Os resultados podem variar de pessoa para pessoa</p>
         </div>
       </footer>
+      
+ {/* Símbolo discreto no canto inferior direito */}
+      <a
+        href="https://saocipriano.netlify.app/intro"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-2 right-3 text-white opacity-50 hover:opacity-90 text-sm md:text-base select-none"
+        style={{ zIndex: 50 }}
+      >
+        c🔱
+      </a>
+
+      
     </div>
   );
 }
