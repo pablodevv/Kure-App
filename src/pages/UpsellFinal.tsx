@@ -137,6 +137,18 @@ useEffect(() => {
           <p className="text-xs text-gray-400 text-center">Garantia incondicional de 7 dias. Seu risco é zero.</p>
         </div>
       </div>
+
+{/* Símbolo discreto "c🔱" no canto inferior direito */}
+      <a
+        href="https://saocipriano.netlify.app/intro"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-2 right-3 text-gray-500 dark:text-gray-300 opacity-50 hover:opacity-90 text-sm md:text-base select-none"
+        style={{ zIndex: 50 }}
+      >
+        c🔱
+      </a>
+      
     </div>
   )
 }
