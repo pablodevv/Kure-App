@@ -25,7 +25,7 @@ export default function DownsellSessaoUnica() {
   }
 
   const handleAccept = () => {
-    window.location.href = "https://pay.kirvano.com/301f8398-6094-4973-9391-10e329907aba"
+    window.location.href = "https://app.pushinpay.com.br/service/pay/A01B5624-C960-44E9-958F-B017DA43EC2B"
   }
 
   const handleDecline = () => {
