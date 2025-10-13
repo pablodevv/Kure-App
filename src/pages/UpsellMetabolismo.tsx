@@ -22,7 +22,7 @@ export default function UpsellMetabolismo() {
   }
 
   const handleAccept = () => {
-    window.location.href = "https://pay.kirvano.com/2787a72a-d37c-4218-8d18-93134844e5ba"
+    window.location.href = "https://app.pushinpay.com.br/service/pay/A01B45FA-5793-47FC-A3AB-877600D09443"
   }
 
   const handleRefuse = () => {
