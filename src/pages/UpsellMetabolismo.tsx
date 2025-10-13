@@ -81,13 +81,13 @@ export default function UpsellMetabolismo() {
           <div className="flex items-start gap-3">
             <CheckCircle className="text-green-500 w-6 h-6 mt-1" />
             <div>
-              <p className="font-semibold">Apenas R$ 29,90</p>
-              <p className="text-sm line-through text-gray-400">De R$ 89,90 por tempo limitado</p>
+              <p className="font-semibold">Apenas R$ 59,90</p>
+              <p className="text-sm line-through text-gray-400">De R$ 129,90 por tempo limitado</p>
             </div>
           </div>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-            Valor total real: <span className="line-through">R$ 89,90</span> — hoje por{" "}
-            <span className="text-green-500 font-bold">R$ 29,90</span>
+            Valor total real: <span className="line-through">R$ 129,90</span> — hoje por{" "}
+            <span className="text-green-500 font-bold">R$ 59,90</span>
           </p>
         </div>
 
