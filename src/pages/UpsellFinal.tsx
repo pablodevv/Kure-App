@@ -25,7 +25,7 @@ export default function UpsellSeteTecnicas() {
   }
 
   const handleAccept = () => {
-    window.location.href = "https://pay.kirvano.com/612a858a-f115-4dc3-9492-0df68971a759"
+    window.location.href = "https://app.pushinpay.com.br/service/pay/A01B59EB-73D4-4F00-8C4A-26D8FC5F6E90"
   }
 
   const handleDecline = () => {
