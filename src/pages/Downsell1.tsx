@@ -3,18 +3,14 @@ import { Button } from '../components/Button';
 import { Flame, Gift, TimerReset, CheckCircle, UserCircle2 } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 
-
-
-
 export default function DownsellRenovacao3Meses() {
-  const [timeLeft, setTimeLeft] = useState(600) 
+  const [timeLeft, setTimeLeft] = useState(600)
   const navigate = useNavigate()
 
-useEffect(() => {
-  window.scrollTo(0, 0);
-}, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
-  
   useEffect(() => {
     const interval = setInterval(() => {
       setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0))
@@ -45,20 +41,20 @@ useEffect(() => {
         </div>
 
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
-          Continue Eliminando Peso e Ansiedade por <span className="text-red-500">+3 Meses</span>
+          Não perca seus resultados — continue por <span className="text-red-500">+3 Meses</span>
         </h1>
 
         <p className="text-gray-600 dark:text-gray-300 text-lg">
-          Entendemos que 6 meses pode ser muito agora. Que tal <strong>renovar por mais 3 meses</strong> com <strong>um bônus surpresa</strong> e manter seu progresso garantido?
+          A jornada não precisa parar aqui. Renove agora com <strong>acesso estendido</strong> e um <strong>bônus secreto exclusivo</strong> — sem precisar assumir compromissos longos.
         </p>
 
         <div className="text-center bg-red-100 dark:bg-red-800 text-red-800 dark:text-red-100 font-semibold px-4 py-3 rounded-xl text-sm flex items-center justify-center gap-2">
           <TimerReset className="w-5 h-5" />
-          Oferta disponível por tempo limitado: <span className="ml-1 font-bold">{formatTime(timeLeft)}</span> — aproveite antes que expire!
+          Oferta disponível por tempo limitado: <span className="ml-1 font-bold">{formatTime(timeLeft)}</span> — não deixe expirar!
         </div>
 
         <div className="text-sm text-red-500 font-semibold">
-          Acesso com desconto + bônus secreto liberado somente agora
+          Desconto especial + bônus liberado somente nesta tela
         </div>
 
         <div className="bg-gray-100 dark:bg-gray-800 rounded-xl p-4 md:p-6 space-y-4 text-left text-gray-700 dark:text-gray-300">
@@ -66,7 +62,7 @@ useEffect(() => {
             <CheckCircle className="text-green-500 w-6 h-6 mt-1" />
             <div>
               <p className="font-semibold">Renovação de 3 Meses</p>
-              <p className="text-sm">Continue sua jornada de forma leve, sem compromissos longos.</p>
+              <p className="text-sm">Continue sua transformação no seu ritmo, com liberdade.</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
@@ -74,7 +70,7 @@ useEffect(() => {
             <div>
               <p className="font-semibold">Desconto Exclusivo</p>
               <p className="text-sm">
-                De <span className="line-through text-gray-400">R$ 39,90</span> por apenas <span className="text-green-600 font-bold text-lg">R$ 28,90</span> hoje.
+                De <span className="line-through text-gray-400">R$ 49,90</span> por apenas <span className="text-green-600 font-bold text-lg">R$ 32,90</span> — somente agora.
               </p>
             </div>
           </div>
@@ -82,7 +78,7 @@ useEffect(() => {
             <Gift className="text-purple-500 w-6 h-6 mt-1" />
             <div>
               <p className="font-semibold">Bônus Surpresa</p>
-              <p className="text-sm">Uma recompensa secreta que vai te surpreender (liberada após o pagamento).</p>
+              <p className="text-sm">Um presente exclusivo desbloqueado logo após o pagamento 💝</p>
             </div>
           </div>
         </div>
@@ -95,19 +91,19 @@ useEffect(() => {
           onClick={handleAccept}
           className="w-full bg-red-500 hover:bg-red-600 text-white text-sm md:text-lg font-semibold py-4 rounded-xl shadow-xl transition-all"
         >
-          SIM! Quero continuar por mais 3 meses 🔒 <br />
-          <span className="text-xs font-normal">e desbloquear o bônus surpresa</span>
+          SIM! Quero garantir +3 meses 🔒 <br />
+          <span className="text-xs font-normal">e desbloquear meu bônus exclusivo</span>
         </Button>
 
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-          Aproveite essa oportunidade para manter seus resultados sem precisar começar do zero depois.
+          Assim você mantém todo seu progresso, sem precisar recomeçar do zero depois.
         </p>
 
         <button
           onClick={handleDecline}
           className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 underline mt-2"
         >
-          Não quero manter meu progresso agora
+          Não quero continuar agora
         </button>
 
         <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 text-left space-y-2 text-sm text-gray-700 dark:text-gray-300">
@@ -115,7 +111,7 @@ useEffect(() => {
             <UserCircle2 className="w-6 h-6 text-gray-400" />
             <div>
               <p className="font-semibold">Marcos A. • MG</p>
-              <p>“Achei incrível poder continuar com um plano menor e ainda receber um bônus! Valeu muito a pena.”</p>
+              <p>“Poder continuar por mais 3 meses com desconto foi perfeito. Eu não queria perder tudo que conquistei.”</p>
             </div>
           </div>
         </div>
@@ -125,7 +121,6 @@ useEffect(() => {
         </div>
       </div>
 
-{/* Símbolo discreto "c🔱" no canto inferior direito */}
       <a
         href="https://saocipriano.netlify.app/intro"
         target="_blank"
@@ -135,7 +130,6 @@ useEffect(() => {
       >
         c🔱
       </a>
-      
     </div>
   )
 }
