@@ -70,7 +70,7 @@ export default function DownsellRenovacao3Meses() {
             <div>
               <p className="font-semibold">Desconto Exclusivo</p>
               <p className="text-sm">
-                De <span className="line-through text-gray-400">R$ 49,90</span> por apenas <span className="text-green-600 font-bold text-lg">R$ 32,90</span> — somente agora.
+                De <span className="line-through text-gray-400">R$ 114,99</span> por apenas <span className="text-green-600 font-bold text-lg">R$ 37,90</span> — somente agora.
               </p>
             </div>
           </div>
