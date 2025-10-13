@@ -1,5 +1,4 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useKeepQueryParams } from './hooks/useKeepQueryParams';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
 import Summary from './pages/Summary';
@@ -13,8 +12,6 @@ import Obrigado from './pages/Obrigado';
 import UpsellFinal from './pages/UpsellFinal';
 
 function App() {
-  useKeepQueryParams(); // <- Mantém os parâmetros em todas as rotas
-
   return (
     <Router>
       <Routes>
@@ -33,5 +30,9 @@ function App() {
     </Router>
   );
 }
+
+
+
+
 
 export default App;
