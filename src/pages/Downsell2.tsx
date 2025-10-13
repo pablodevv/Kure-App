@@ -71,8 +71,8 @@ export default function DownsellSessaoUnica() {
             <CheckCircle className="text-green-500 w-6 h-6 mt-1" />
             <div>
               <p className="font-semibold">Preço promocional</p>
-              <p className="text-sm line-through text-gray-400">R$ 29,90</p>
-              <p className="font-bold text-indigo-600 dark:text-indigo-300 text-lg">Hoje por apenas R$ 14,90!</p>
+              <p className="text-sm line-through text-gray-400">R$ 139,90</p>
+              <p className="font-bold text-indigo-600 dark:text-indigo-300 text-lg">Hoje por apenas R$ 64,90!</p>
             </div>
           </div>
         </div>
