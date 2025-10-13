@@ -25,7 +25,7 @@ export default function UpsellMenteBlindada() {
   }
 
   const handleAccept = () => {
-    window.location.href = "https://pay.kirvano.com/3ecc476b-077e-4c6c-8fcd-3528821e2dc6" 
+    window.location.href = "https://app.pushinpay.com.br/service/pay/A01B537F-F54B-43CB-96C8-020D41334B57" 
   }
 
   const handleDecline = () => {
