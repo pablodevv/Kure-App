@@ -25,7 +25,7 @@ export default function DownsellRenovacao3Meses() {
   }
 
   const handleAccept = () => {
-    window.location.href = "https://pay.kirvano.com/3720103f-8426-4c7c-8ae7-c0b4f45ea75e"
+    window.location.href = "https://app.pushinpay.com.br/service/pay/A01B4E89-28BF-4CAE-B7A3-EC11021826C5"
   }
 
   const handleDecline = () => {
