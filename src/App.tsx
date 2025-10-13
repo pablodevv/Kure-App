@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { usePreserveQuery } from './hooks/usePreserveQuery';
+import { useKeepQueryRobust } from './hooks/useKeepQueryRobust';
 import Home from './pages/Home';
 import Quiz from './pages/Quiz';
 import Summary from './pages/Summary';
@@ -15,7 +15,7 @@ import UpsellFinal from './pages/UpsellFinal';
 function App() {
   return (
     <Router>
-      <KeepQueryWrapper /> {/* 👈 aqui o hook é ativado dentro do Router */}
+      <KeepQueryRunner />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/quiz" element={<Quiz />} />
@@ -33,10 +33,8 @@ function App() {
   );
 }
 
-// Componente auxiliar pra rodar o hook corretamente
-function KeepQueryWrapper() {
-  usePreserveQuery();
+function KeepQueryRunner() {
+  useKeepQueryRobust();
   return null;
 }
-
 export default App;
