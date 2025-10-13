@@ -82,7 +82,7 @@ export default function UpsellSeteTecnicas() {
           </div>
           <div className="pt-2">
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Valor normal: R$ 27. Hoje por apenas <span className="font-bold text-pink-600 dark:text-pink-300">R$ 7,90</span> – acesso imediato!
+              Valor normal: R$ 32. Hoje por apenas <span className="font-bold text-pink-600 dark:text-pink-300">R$ 19,90</span> – acesso imediato!
             </p>
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function UpsellSeteTecnicas() {
             onClick={handleAccept}
             className="w-full bg-pink-600 hover:bg-pink-700 text-white text-sm md:text-lg font-semibold py-4 rounded-xl shadow-xl transition-all animate-pulse"
           >
-            SIM! Quero o eBook por R$ 7,90 📘
+            SIM! Quero o eBook por R$ 19,90 📘
           </Button>
 
           <button
