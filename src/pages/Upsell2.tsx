@@ -109,7 +109,7 @@ export default function UpsellPlano6Meses() {
 
         {/* Preço ancorado */}
         <p className="text-xl font-semibold text-gray-900 dark:text-white">
-          De <span className="line-through text-gray-400">R$199,90</span> por apenas <span className="text-green-600 font-bold">R$84,80</span>
+          De <span className="line-through text-gray-400">R$214,90</span> por apenas <span className="text-green-600 font-bold">R$89,90</span>
         </p>
         <p className="text-sm text-gray-500 dark:text-gray-400">💳 Pagamento único — acesso imediato e vitalício</p>
 
