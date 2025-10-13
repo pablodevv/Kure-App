@@ -89,7 +89,7 @@ export default function UpsellMenteBlindada() {
           </div>
           <div className="pt-2">
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Valor individual: <span className="line-through">R$ 59,90</span> — Pacote completo hoje por <span className="font-bold text-indigo-600 dark:text-indigo-300">R$ 29,90</span>
+              Valor individual: <span className="line-through">R$ 288,60</span> — Pacote completo hoje por <span className="font-bold text-indigo-600 dark:text-indigo-300">R$ 109,90</span>
             </p>
           </div>
         </div>
