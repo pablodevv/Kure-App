@@ -25,7 +25,7 @@ export default function UpsellPlano6Meses() {
   }
 
   const handleAccept = () => {
-    window.location.href = "https://pay.kirvano.com/26df8429-9f3c-4f1e-80bf-41240a905dc5"
+    window.location.href = "https://app.pushinpay.com.br/service/pay/A01B4BC6-7EFF-4B46-B6B7-9F7939278473"
   }
 
   const handleDecline = () => {
