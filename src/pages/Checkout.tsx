@@ -391,7 +391,7 @@ const handleGetBottomPlan = () => {
           <div className="max-w-4xl mx-auto bg-[#1B1464] rounded-xl p-8">
             <div className="grid grid-cols-2 gap-8">
               <div className="text-center">
-                <img src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.580966eb.png&w=640&q=75" alt="Kure Logo" className="mx-auto mb-4" />
+                <img src="/kure-logo.jpg" alt="Kure Logo" className="mx-auto mb-4" />
               </div>
               <div className="text-center">
                 <h3 className="text-xl">Dietas ou esportes</h3>
