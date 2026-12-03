@@ -217,7 +217,7 @@ const questions = [
   {
     type: 'info',
     id: 'root_cause',
-    image: "https://kureapp.health/_next/image?url=https%3A%2F…rts%2Fgut-brain-connection-mobile.png&w=1200&q=75",
+    image: "/gut-brain-connection-mobile.webp",
     title: 'Dessa vez, vai ser diferente. Estamos mirando na causa raiz.',
     content: (
   <>
@@ -396,7 +396,7 @@ const questions = [
         </p>
       </>
     ),
-    image: "https://kureapp.health/_next/image?url=https%3A%2F…ening-with-headphones-male-mobile.png&w=1200&q=75"
+    image: "/relaxing-with-headphones-male-mobile.webp"
   },
   {
     id: 'activity_level',
