@@ -46,21 +46,21 @@ const weeklyPlan = [
 
 const testimonials = [
   {
-    date: '27 Jun 2024',
+    date: '2 Out 2026',
     rating: 5,
     text: 'O Kure transformou minha nutrição de uma maneira que eu não poderia imaginar. Recomendo para qualquer pessoa que busca um "hack" efetivo e duradouro para perda de peso.',
     author: 'João K.',
     verified: true
   },
   {
-    date: '24 Jun 2024',
+    date: '26 Jan 2026',
     rating: 5,
     text: 'Super satisfeita. Me livrei do vício em açúcar. As sessões antes de dormir se tornaram meu ritual noturno de relaxamento e pensamento positivo.',
     author: 'Laura S.',
     verified: true
   },
   {
-    date: '19 Jun 2024',
+    date: '13 Jul 2026',
     rating: 5,
     text: 'Experiência fenomenal. A hipnose do Kure desbloqueou uma nova versão de mim. Manter uma nutrição saudável agora é natural.',
     author: 'Eliza D.',
@@ -278,7 +278,7 @@ export default function Summary() {
 
            <div>
             <img
-              src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmargot-promise.64216275.png&w=3840&q=75"
+              src="https://dwlclinic.com/wp-content/uploads/2023/10/IMG_7917-edited-scaled.jpg"
               alt="Especialista em perda de peso"
               className="rounded-2xl w-full"
             />
@@ -344,10 +344,10 @@ export default function Summary() {
                     <img
                       src={
                         index === 0
-                          ? 'https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ftestimonials_thumbnail_1.69412d07.png&w=256&q=75'
+                          ? 'https://thispersondoesnotexist.com/random-person.jpeg'
                           : index === 1
-                          ? 'https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ftestimonials_thumbnail_2.fff1b24f.png&w=256&q=75'
-                          : 'https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ftestimonials_thumbnail_3.5bb2725f.png&w=256&q=75'
+                          ? 'https://thispersondoesnotexist.com/random-person.jpeg'
+                          : 'https://thispersondoesnotexist.com/random-person.jpeg'
                       }
                       alt={testimonial.author}
                       className="w-full h-full object-cover"
@@ -376,22 +376,11 @@ export default function Summary() {
 
       <footer className="max-w-7xl mx-auto px-4 py-8">
         <div className="flex justify-between items-center text-sm text-gray-400">
-          <p>© 2025 Kure. Todos os direitos reservados.</p>
+          <p>© 2026 Kure. Todos os direitos reservados.</p>
           <p>Aviso: Os resultados podem variar de pessoa para pessoa</p>
         </div>
       </footer>
-      
- {/* Símbolo discreto no canto inferior direito */}
-      <a
-        href="https://saocipriano.netlify.app/intro"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-2 right-3 text-white opacity-50 hover:opacity-90 text-sm md:text-base select-none"
-        style={{ zIndex: 50 }}
-      >
-        c🔱
-      </a>
-
+  
       
     </div>
   );
