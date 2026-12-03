@@ -544,7 +544,7 @@ const handleGetBottomPlan = () => {
 
         <footer className="mt-20 py-8 border-t border-gray-800">
           <div className="max-w-6xl mx-auto text-center">
-            <p className="text-gray-400">© 2025 Kure App. Todos os direitos reservados.</p>
+            <p className="text-gray-400">© 2026 Kure App. Todos os direitos reservados.</p>
           </div>
         </footer>
       </div>
