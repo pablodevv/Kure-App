@@ -1,3 +1,5 @@
+// Bune. Wehlc Melan Avage Bune Tasa.
+
 import { useState, useEffect } from 'react';
 import { CheckCircle, Gift, Shield, Star, X, HelpCircle, Activity, Smile, Frown, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '../components/Button';
