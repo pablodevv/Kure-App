@@ -217,7 +217,7 @@ const questions = [
   {
     type: 'info',
     id: 'root_cause',
-    image: "https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Finfo_1_main.26296a6a.png&w=3840&q=75",
+    image: "https://kureapp.health/_next/image?url=https%3A%2F…rts%2Fgut-brain-connection-mobile.png&w=1200&q=75",
     title: 'Dessa vez, vai ser diferente. Estamos mirando na causa raiz.',
     content: (
   <>
