@@ -1,557 +1,388 @@
 // Bune. Wehlc Melan Avage Bune Tasa.
 
+import { motion } from 'framer-motion';
+import { LineChart, Line, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import { useNavigate } from 'react-router-dom';
+import { Gauge, Star, Check, Cookie, UtensilsCrossed, Frown, Brain } from 'lucide-react';
+import { useQuizStore } from '../store/quiz';
 
-import { useState, useEffect } from 'react';
-import { CheckCircle, Gift, Shield, Star, X, HelpCircle, Activity, Smile, Frown, ChevronDown, ChevronUp } from 'lucide-react';
-import { Button } from '../components/Button';
-import { useNavigate } from 'react-router-dom'; 
+const generateChartData = (startWeight: number, targetWeight: number) => {
+  const difference = startWeight - targetWeight;
+  const step = difference / 4;
 
-interface Plan {
-  id: '7-day' | '1-month' | '3-month';
-  title: string;
-  price: number;
-  originalPrice: number;
-  pricePerDay: number;
-  originalPricePerDay: number;
-  popular?: boolean;
-  hasGift?: boolean;
-  link: string; 
-}
-
-interface FAQItem {
-  question: string;
-  answer: string;
-  isOpen: boolean;
-}
-
-const plans: Plan[] = [
-  {
-    id: '7-day',
-    title: 'Plano de 7 dias',
-    price: 9.59,
-    originalPrice: 19.18,
-    pricePerDay: 1.37,
-    originalPricePerDay: 2.74,
-    link: 'https://app.pushinpay.com.br/service/pay/9EBF0B54-8189-4C0A-BB59-065DA2B5DA88', 
-  },
-  {
-    id: '1-month',
-    title: 'Plano de 1 mês',
-    price: 19.29,
-    originalPrice: 38.58,
-    pricePerDay: 0.64,
-    originalPricePerDay: 1.28,
-    popular: true,
-    link: 'https://app.pushinpay.com.br/service/pay/9EBF0993-C1F6-4F21-A6F3-F1ED04800BF8', 
-  },
-  {
-    id: '3-month',
-    title: 'Plano de 3 meses',
-    price: 28.59,
-    originalPrice: 57.19,
-    pricePerDay: 0.31,
-    originalPricePerDay: 0.63,
-    hasGift: true,
-    link: 'https://app.pushinpay.com.br/service/pay/9EBF06C5-AD8F-447D-9F42-911C349AA2C6', 
-  },
-];
-
-const features = [
-  'App digital criado por especialistas em hipnose, neurociência e vício em comida',
-  'Introdução às sessões de hipnose',
-  'Sessões diárias personalizadas de hipnoterapia antes de dormir',
-  'Programa especial de 21 dias para perda de peso acelerada',
-  'Suporte ao cliente 24/7',
-  'Garantia de privacidade e segurança',
-  'Acompanhamento do progresso'
-];
-
-const reviews = [
-  {
-    name: 'Júlia R.',
-    date: '27 Jun 2024',
-    text: 'Kure mudou meu corpo de maneiras que eu não poderia imaginar. Recomendo para todas as garotas que procuram algo diferente que realmente funciona!',
-    image: 'https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcustomer_item_1.82f0a538.png&w=750&q=75',
-    stars: 5
-  },
-  {
-    name: 'José S.',
-    date: '24 Jun 2024',
-    text: 'Finalmente parei de comer compulsivamente e comecei a me exercitar. Kure foi a única coisa que funcionou para mim.',
-    image: 'https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcustomer_item_2.309d2518.png&w=750&q=75',
-    stars: 5
-  },
-  {
-    name: 'Simone G.',
-    date: '19 Jun 2024',
-    text: 'Experiência fenomenal. O app Kure é a principal razão por trás da minha mudança. Ser saudável agora é tão fácil, vem naturalmente.',
-    image: 'https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fcustomer_item_3.6d5340ab.png&w=750&q=75',
-    stars: 5
-  }
-];
-
-const comparisonItems = [
-  {
-    label: 'Taxa de sucesso',
-    kure: { icon: Star, text: 'Acima de 90%', color: 'text-green-400' },
-    alternative: { icon: HelpCircle, text: 'Amplamente imprevisível', color: 'text-gray-500' }
-  },
-  {
-    label: 'Preço',
-    kure: { icon: CheckCircle, text: 'R$ 19.29*', color: 'text-green-400' },
-    alternative: { icon: X, text: 'R$ 85.00–300.00 por consulta**', color: 'text-gray-500' }
-  },
-  {
-    label: 'Foco na causa raiz',
-    kure: { icon: CheckCircle, text: 'Sim', color: 'text-green-400' },
-    alternative: { icon: X, text: 'Não', color: 'text-gray-500' }
-  },
-  {
-    label: 'Impacto duradouro',
-    kure: { icon: CheckCircle, text: 'Sim', color: 'text-green-400' },
-    alternative: { icon: X, text: 'Não', color: 'text-gray-500' }
-  },
-  {
-    label: 'Baixo esforço necessário',
-    kure: { icon: Shield, text: 'Nenhum', color: 'text-green-400' },
-    alternative: { icon: Activity, text: 'Médio a alto', color: 'text-gray-500' }
-  },
-  {
-    label: 'Experiência do usuário',
-    kure: { icon: Smile, text: 'Baseado no prazer', color: 'text-green-400' },
-    alternative: { icon: Frown, text: 'Baseado no sofrimento', color: 'text-gray-500' }
-  }
-];
-
-export default function Checkout() {
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const [selectedPlan, setSelectedPlan] = useState<Plan['id']>('1-month');
-  const [selectedPlanBottom, setSelectedPlanBottom] = useState<Plan['id']>('1-month');
-  
-  const [timeLeft, setTimeLeft] = useState({ minutes: 15, seconds: 0 });
-  const [faqItems, setFaqItems] = useState<FAQItem[]>([
-    {
-      question: 'O que acontece depois que eu faço o pedido?',
-      answer: 'Depois que você faz o pedido, nós começamos a trabalhar! Com base nas perguntas que você respondeu no questionário, vamos criar seu programa de acordo com suas necessidades pessoais específicas.',
-      isOpen: false
-    },
-    {
-      question: 'Como posso cancelar ou pedir suporte?',
-      answer: 'Os cancelamentos são tratados diretamente pela Apple e podem ser solicitados usando as instruções aqui. Se você ainda tiver dúvidas sobre como cancelar seu plano, entre em contato conosco em suporte@kureapp.com.br',
-      isOpen: false
-    },
-    {
-      question: 'É seguro usar auto-hipnose?',
-      answer: 'Sim! A auto-hipnoterapia é um método cientificamente validado e completamente seguro. Todas as sessões foram desenvolvidas por especialistas e seguem protocolos testados para proporcionar resultados profundos com conforto e segurança.',
-      isOpen: false
-    },
-    {
-      question: 'O pagamento é único ou assinatura mensal?',
-      answer: 'O pagamento é único, sem cobranças futuras ou taxas escondidas. Você paga apenas uma vez pelo plano escolhido (7 dias, 1 mês ou 3 meses) e tem acesso completo ao conteúdo do programa. Não é assinatura, e você pode usar o app com tranquilidade.',
-      isOpen: false
-    },
-    {
-      question: 'A compra é segura?',
-      answer: 'Totalmente! Utilizamos plataformas de pagamento 100% seguras com criptografia avançada, as mesmas usadas por grandes lojas online. Além disso, você conta com garantia incondicional de reembolso, caso decida que o Kure não é pra você.',
-      isOpen: false
-    },
-    {
-      question: 'Preciso saber algo técnico pra usar o Kure?',
-      answer: 'Nada disso! O app foi feito pra ser usado de forma simples e intuitiva. Em poucos cliques, você já começa sua transformação.',
-      isOpen: false
-    },
-    {
-      question: 'O que acontece se eu dormir durante a sessão?',
-      answer: 'É perfeitamente normal e seguro adormecer durante uma sessão de hipnose. Na verdade, isso prova que você entrou em uma fase de relaxamento profundo onde a hipnose é mais eficaz. Se isso acontecer com você e quiser revisitar sua sessão noturna, você pode fazer isso selecionando o dia anterior no app Kure.',
-      isOpen: false
-    }
-  ]);
-
-  const navigate = useNavigate(); 
-
-  
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(prev => {
-        if (prev.seconds === 0) {
-          return { minutes: prev.minutes - 1, seconds: 59 };
-        }
-        return { ...prev, seconds: prev.seconds - 1 };
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const getTimeOfDayMessage = () => {
-    const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) return "hoje de manhã";
-    if (hour >= 12 && hour < 18) return "hoje à tarde";
-    return "hoje à noite";
-  };
-
-  const formatTime = (num: number) => num.toString().padStart(2, '0');
-
-const handleGetTopPlan = () => {
-  const plan = plans.find(p => p.id === selectedPlan);
-  if (plan?.link) {
-    window.location.href = plan.link;
-  } else {
-    console.error('Link do plano superior não encontrado');
-  }
+  return [
+    { week: 'Começo', kure: startWeight, other: startWeight },
+    { week: 'Semana 2', kure: startWeight - step, other: startWeight - (step * 0.5) },
+    { week: 'Semana 4', kure: startWeight - (step * 2), other: startWeight - (step * 0.7) },
+    { week: 'Semana 8', kure: targetWeight, other: startWeight - step },
+  ];
 };
 
-const handleGetBottomPlan = () => {
-  const plan = plans.find(p => p.id === selectedPlanBottom);
-  if (plan?.link) {
-    window.location.href = plan.link;
-  } else {
-    console.error('Link do plano inferior não encontrado');
+const weeklyPlan = [
+  {
+    week: 'Semana 1',
+    title: 'Iniciando transformação profunda da mente',
+    description: 'Mudando a percepção'
+  },
+  {
+    week: 'Semana 2',
+    title: 'Bloqueando desejos por comida',
+    description: 'Controle de compulsão'
+  },
+  {
+    week: 'Semana 3',
+    title: 'Melhorando hábitos alimentares',
+    description: 'Novos padrões'
+  },
+  {
+    week: 'Semana 4',
+    title: 'Removendo crenças internas tóxicas',
+    description: 'Libertação mental'
+  },
+  {
+    week: 'Semana 5 em diante',
+    title: 'Reforçando a transformação mental',
+    description: 'Resultados duradouros'
   }
-};
+];
 
+const testimonials = [
+  {
+    date: '2 Out 2026',
+    rating: 5,
+    text: 'O Kure transformou minha nutrição de uma maneira que eu não poderia imaginar. Recomendo para qualquer pessoa que busca um "hack" efetivo e duradouro para perda de peso.',
+    author: 'João K.',
+    verified: true
+  },
+  {
+    date: '26 Jan 2026',
+    rating: 5,
+    text: 'Super satisfeita. Me livrei do vício em açúcar. As sessões antes de dormir se tornaram meu ritual noturno de relaxamento e pensamento positivo.',
+    author: 'Laura S.',
+    verified: true
+  },
+  {
+    date: '13 Jul 2026',
+    rating: 5,
+    text: 'Experiência fenomenal. A hipnose do Kure desbloqueou uma nova versão de mim. Manter uma nutrição saudável agora é natural.',
+    author: 'Eliza D.',
+    verified: true
+  }
+];
 
-
-  const toggleFAQ = (index: number) => {
-    setFaqItems(prev => prev.map((item, i) => ({
-      ...item,
-      isOpen: i === index ? !item.isOpen : false
-    })));
-  };
-
-  const scrollToPlans = () => {
-    const plansSection = document.getElementById('plans-section');
-    if (plansSection) {
-      plansSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const renderPlansSection = (isBottom: boolean = false) => (
-    <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto" id={isBottom ? "plans-section-bottom" : "plans-section"}>
-      <div>
-        <h2 className="text-xl mb-6 text-left">Selecione seu plano:</h2>
-        <div className="space-y-4">
-          {plans.map((plan) => (
-            <div
-              key={plan.id}
-              onClick={() => {
-                if (isBottom) {
-                  setSelectedPlanBottom(plan.id);
-                  setCheckoutLink(plan.link); 
-                } else {
-                  setSelectedPlan(plan.id);
-                  setCheckoutLink(plan.link); 
-                }
-              }}
-              className={`bg-white rounded-xl p-6 relative cursor-pointer ${
-                (isBottom ? selectedPlanBottom : selectedPlan) === plan.id ? 'ring-2 ring-purple-500' : ''
-              }`}
-            >
-              {plan.popular && (
-                <div className="absolute -top-3 left-6 bg-purple-600 text-white px-4 py-1 rounded-full text-sm">
-                  Mais popular
-                </div>
-              )}
-              <div className="flex justify-between items-center text-gray-900">
-                <div>
-                  <input
-                    type="radio"
-                    name={isBottom ? "plan-bottom" : "plan"}
-                    id={`${plan.id}${isBottom ? '-bottom' : ''}`}
-                    checked={(isBottom ? selectedPlanBottom : selectedPlan) === plan.id}
-                    onChange={() => {
-                      if (isBottom) {
-                        setSelectedPlanBottom(plan.id);
-                        setCheckoutLink(plan.link); 
-                      } else {
-                        setSelectedPlan(plan.id);
-                        setCheckoutLink(plan.link); 
-                      }
-                    }}
-                    className="mr-3 accent-purple-500"
-                  />
-                  <label htmlFor={`${plan.id}${isBottom ? '-bottom' : ''}`}>{plan.title}</label>
-                  <div className="mt-1">
-                    <span className="line-through text-gray-500">R$ {plan.originalPrice}</span>{' '}
-                    <span className="font-bold">R$ {plan.price}</span>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div>
-                    <span className="line-through text-gray-500">R$ {plan.originalPricePerDay}</span>
-                  </div>
-                  <div>
-                    <span className="font-bold">R$ {plan.pricePerDay}</span>
-                    <span className="text-gray-500 text-sm">/dia</span>
-                  </div>
-                </div>
-              </div>
-              {plan.hasGift && (
-                <div className="mt-4 w-full bg-gradient-to-r from-purple-500 to-teal-400 text-white rounded-full px-4 py-2 flex items-center justify-center">
-                  <Gift className="w-4 h-4 mr-2" />
-                  Ganhe um presente secreto!
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <Button
-  variant="gradient"
-  size="lg"
-  className="w-full mt-6"
-  onClick={isBottom ? handleGetBottomPlan : handleGetTopPlan}
->
-  Obter meu plano
-</Button>
-
-
-        <div className="text-center mt-4">
-          <p className="text-sm mb-4">Checkout seguro garantido</p>
-          <div className="flex justify-center items-center gap-4">
-            <img src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsafe_checkout_brands.63412609.png&w=2048&q=75" alt="Métodos de pagamento" className="h-8" />
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <h2 className="text-xl mb-6 text-left">Todos os planos incluem:</h2>
-        <ul className="space-y-4 text-left">
-          {features.map((feature, index) => (
-            <li key={index} className="flex items-start gap-3">
-              <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
-
-        <br />
-          <h2 class="text-xl mb-6 text-left">Se você selecionar o plano de 3 meses:</h2>
-        <div className="mt-8 bg-gradient-to-r from-purple-900 to-blue-900 rounded-xl p-6">
-          <div className="flex gap-4">
-            <Gift className="w-12 h-12 text-purple-400" />
-            <div>
-              <h3 className="text-xl mb-2">Presente secreto</h3>
-              <p className="text-gray-300">
-                A equipe Kure quer apoiar sua relação com a comida e sua transformação, então preparamos uma surpresa para você!
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8 bg-gradient-to-r from-purple-900 to-blue-900 rounded-xl p-6">
-          <div className="flex gap-4">
-            <Shield className="w-12 h-12 text-purple-400" />
-            <div>
-              <h3 className="text-xl mb-2">Garantia sem risco</h3>
-              <p className="text-gray-300">
-                Sem resultados? Entre em contato com nosso suporte ao cliente e podemos reembolsar seu plano a qualquer momento, sem fazer perguntas.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+export default function Summary() {
+  const navigate = useNavigate();
+  const { weight, targetWeight, answers } = useQuizStore();
+  const weightLoss = weight && targetWeight ? weight - targetWeight : 0;
+  const data = generateChartData(weight || 79, targetWeight || 72);
 
   return (
-    <div className="min-h-screen bg-[#0F0A3C] text-white pt-16">
-  <div className="fixed top-0 w-full py-4 text-center z-50" style={{ backgroundColor: '#ce5561' }}>
-    <p>
-      Comece sua primeira sessão {getTimeOfDayMessage()}!<br />Seu desconto termina em:{' '}
-      <span className="font-bold">
-        {formatTime(timeLeft.minutes)}:{formatTime(timeLeft.seconds)}
-      </span>
-    </p>
-  </div>
-
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-center gap-2 mb-4">
-          <CheckCircle className="w-5 h-5" />
-          <p>Mais de 345.000 programas vendidos.</p>
+    <div className="min-h-screen bg-[#0A061E] text-white">
+      {}
+      <header className="w-full py-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex justify-start items-center">
+          <div className="flex items-center gap-2">
+            <Brain className="w-8 h-8" />
+            <span className="text-2xl font-semibold">kure</span>
+          </div>
         </div>
-        <h1 className="text-4xl font-serif mb-12 text-center max-w-2xl mx-auto">
-          Obtenha sessões personalizadas de hipnoterapia para seu sucesso na perda de peso!
-        </h1>
+      </header>
 
-        {renderPlansSection()}
-
-        <section className="mt-20 bg-[#0A0729] py-16 rounded-2xl">
-          <h2 className="text-3xl mb-4 text-center">Kure app vs Alternativas</h2>
-          <p className="mb-12 text-center max-w-3xl mx-auto">
-            A maioria das pessoas já tentou métodos de perda de peso "baseados em dieta" ou "baseados em exercícios". 
-            A abordagem Kure é superior em todos os aspectos.
-          </p>
-
-          <div className="max-w-4xl mx-auto bg-[#1B1464] rounded-xl p-8">
-            <div className="grid grid-cols-2 gap-8">
-              <div className="text-center">
-                <img src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.580966eb.png&w=640&q=75" alt="Kure Logo" className="mx-auto mb-4" />
+      {}
+      <div className="max-w-7xl mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+        >
+          {}
+          <div className="lg:hidden bg-[#1A1632] rounded-2xl p-6">
+            <h3 className="text-xl font-semibold mb-4" style={{ textAlign: 'center' }}>Sua previsão de perda de peso com o Kure</h3>
+            <div className="h-[300px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
+                  <XAxis dataKey="week" stroke="#fff" />
+                  <YAxis
+                    stroke="#fff"
+                    domain={[Math.min(targetWeight, 50), Math.max(weight, 80)]}
+                    ticks={[50, 55, 60, 65, 70, 75, 80]}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="kure"
+                    stroke="#8B5CF6"
+                    strokeWidth={3}
+                    dot={false}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="other"
+                    stroke="#4B5563"
+                    strokeWidth={2}
+                    strokeDasharray="5 5"
+                    dot={false}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="flex gap-6 mt-4">
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-0.5 bg-purple-500"></div>
+                <b><span className="text-sm">Seu progresso usando Kure</span></b>
               </div>
-              <div className="text-center">
-                <h3 className="text-xl">Dietas ou esportes</h3>
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-0.5 bg-gray-500 border-dashed"></div>
+               <b><span className="text-sm">Outros apps de perda de peso</span></b>
               </div>
             </div>
-
-            <div className="space-y-6 mt-8">
-              {comparisonItems.map((item, index) => (
-                <div key={index} className="grid grid-cols-[1fr_2fr_2fr] gap-8 py-4 border-b border-gray-700">
-                  <div className="text-white">{item.label}</div>
-                  <div className="flex items-center gap-2">
-                    <item.kure.icon className={`w-6 h-6 ${item.kure.color}`} />
-                    <span>{item.kure.text}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <item.alternative.icon className={`w-6 h-6 ${item.alternative.color}`} />
-                    <span>{item.alternative.text}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 text-sm text-gray-400">
-              
-              <p>**Preço médio de personal trainer no Brasil R$ 85.00–200.00 por hora/aula.</p>
-              <p className="ml-4">Preço médio de nutricionista R$ 100.00–300.00 por consulta.</p>
-            </div>
+            
           </div>
 
-          <div className="text-center mt-8">
-            <Button variant="gradient" size="lg" onClick={scrollToPlans}>
-              Comprar agora!
-            </Button>
+          <div>
+            <h1 className="font-bold mb-6" style={{ fontSize: '2.2rem' }}>
+  Com base em suas respostas,
+  você pode alcançar <span className="text-purple-400">85% do<br />
+  seu objetivo em 1 mês</span>
+</h1>
+            <p className="text-gray-400 mb-8 lg:mb-0">
+              Aqui está o que prevemos com base em 24.000+ usuários com IMC e hábitos alimentares semelhantes.
+            </p>
+            <button
+              onClick={() => navigate('/checkout')}
+              className="bg-gradient-to-r from-purple-500 to-cyan-500 text-white px-12 py-4 rounded-full text-lg font-medium hover:opacity-90 transition-opacity"
+            >
+              Começar agora
+            </button>
           </div>
-        </section>
 
-        <section className="mt-20">
-          <div className="flex items-center justify-center gap-2 mb-8">
-            <div className="flex">
-              {[1,2,3,4,5].map(n => (
-                <Star key={n} className="w-6 h-6 text-yellow-400 fill-current" />
-              ))}
+          {}
+          <div className="hidden lg:block bg-[#1A1632] rounded-2xl p-6">
+            <h3 className="text-xl font-semibold mb-4">Sua previsão de perda de peso com o Kure</h3>
+            <div className="h-[300px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
+                  <XAxis dataKey="week" stroke="#fff" />
+                  <YAxis
+                    stroke="#fff"
+                    domain={[Math.min(targetWeight, 50), Math.max(weight, 80)]}
+                    ticks={[50, 55, 60, 65, 70, 75, 80]}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="kure"
+                    stroke="#8B5CF6"
+                    strokeWidth={3}
+                    dot={false}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="other"
+                    stroke="#4B5563"
+                    strokeWidth={2}
+                    strokeDasharray="5 5"
+                    dot={false}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
             </div>
-            <span>4.6 / 5 (1000+ avaliações)</span>
-          </div>
-
-          <h2 className="text-3xl mb-12 text-center">
-            Por que os <span className="text-purple-400">Clientes</span> amam o app <span className="text-purple-400">Kure</span>
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {reviews.map((review, index) => (
-              <div key={index} className="bg-[#1B1464] rounded-xl p-6">
-                <div className="flex mb-2">
-                  {[...Array(review.stars)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                  ))}
-                </div>
-                <p className="text-sm text-gray-300 mb-4">{review.date}</p>
-                <img src={review.image} alt="Before and After" className="w-full rounded-lg mb-4" />
-                <p className="mb-4">{review.text}</p>
-                <div className="flex items-center gap-2">
-                  <span className="font-medium">{review.name}</span>
-                  <CheckCircle className="w-4 h-4 text-green-400" />
-                  <span className="text-sm text-gray-300">USUÁRIO VERIFICADO</span>
-                </div>
+            <div className="flex gap-6 mt-4">
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-0.5 bg-purple-500"></div>
+                <span className="text-sm">Seu progresso usando Kure</span>
               </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <Button variant="gradient" size="lg" onClick={scrollToPlans}>
-              Comprar agora!
-            </Button>
-          </div>
-        </section>
-
-        <section className="mt-20 bg-[#1B1464] rounded-xl p-8 max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-              <h2 className="text-3xl mb-4">
-                Compre o plano de 3 meses e ganhe um presente SECRETO no valor de R$ 19.99
-              </h2>
-              <p className="text-gray-300">
-                A equipe Kure quer apoiar sua relação com a comida e sua transformação, então ganhe esta surpresa GRÁTIS!
-              </p>
-            </div>
-            <div className="flex justify-center">
-              <Gift className="w-32 h-32 text-purple-400" />
-            </div>
-          </div>
-        </section>
-
-        <section className="mt-20">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <CheckCircle className="w-5 h-5" />
-            <p>Mais de 345.000 programas vendidos.</p>
-          </div>
-
-          <h1 className="text-4xl font-serif mb-12 text-center max-w-2xl mx-auto">
-          Obtenha sessões personalizadas de hipnoterapia para seu sucesso na perda de peso!
-        </h1>
-          
-          {renderPlansSection(true)}
-        </section>
-
-        <section className="mt-20 bg-[#1B1464] rounded-xl p-8 max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-              <h2 className="text-3xl mb-4">
-                Sua primeira sessão Kure pode começar {getTimeOfDayMessage()}!
-              </h2>
-              
-            <Button variant="gradient" size="lg" onClick={scrollToPlans}>
-              Comprar agora!
-            </Button>
-          
-            </div>
-            <div className="flex justify-center">
-              <img src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffirst_session_image.757e34fc.png&w=3840&q=75" alt="Mulher relaxando com fones de ouvido" className="rounded-lg" />
-            </div>
-          </div>
-        </section>
-
-        <section className="mt-20 max-w-4xl mx-auto">
-          <h2 className="text-3xl mb-8 text-center">As pessoas nos perguntam:</h2>
-          <div className="space-y-4">
-            {faqItems.map((item, index) => (
-              <div key={index} className="bg-[#1B1464] rounded-xl">
-                <button
-                  className="w-full px-6 py-4 flex items-center justify-between text-left"
-                  onClick={() => toggleFAQ(index)}
-                >
-                  <h3 className="text-xl">{item.question}</h3>
-                  {item.isOpen ? (
-                    <ChevronUp className="w-6 h-6" />
-                  ) : (
-                    <ChevronDown className="w-6 h-6" />
-                  )}
-                </button>
-                {item.isOpen && (
-                  <div className="px-6 pb-4">
-                    <p className="text-gray-300">{item.answer}</p>
-                  </div>
-                )}
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-0.5 bg-gray-500 border-dashed"></div>
+                <span className="text-sm">Outros apps de perda de peso</span>
               </div>
-            ))}
+            </div>
+            
           </div>
-        </section>
-
-        <footer className="mt-20 py-8 border-t border-gray-800">
-          <div className="max-w-6xl mx-auto text-center">
-            <p className="text-gray-400">© 2025 Kure App. Todos os direitos reservados.</p>
-          </div>
-        </footer>
+        </motion.div>
+        
       </div>
 
+      {}
+      <div className="bg-[#1A1632] py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-6">
+            Seu plano de perda de peso com hipnoterapia
+          </h2>
 
-    
+          <div className="flex justify-center gap-12 mb-12">
+            <div className="text-center">
+              <Gauge className="w-8 h-8 mx-auto mb-2 text-purple-400" />
+              <p className="text-lg">Peso desejado - {targetWeight} kg</p>
+            </div>
+            <div className="text-center">
+              <Star className="w-8 h-8 mx-auto mb-2 text-yellow-400" />
+              <p className="text-lg">Probabilidade de sucesso - 96%</p>
+            </div>
+          </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {}
+            <div className="space-y-8">
+              {weeklyPlan.map((week, index) => (
+                <div key={week.week} className="flex items-start gap-4">
+                  <div className="relative">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                      index === weeklyPlan.length - 1 ? 'bg-green-500' : 'bg-purple-500'
+                    }`}>
+                      <Check className="w-5 h-5 text-white" />
+                    </div>
+                    {index < weeklyPlan.length - 1 && (
+                      <div className="absolute top-8 left-4 w-0.5 h-16 bg-purple-500/30" />
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="text-purple-400 font-medium">{week.week}</h3>
+                    <h4 className="text-xl font-semibold">{week.title}</h4>
+                    <p className="text-gray-400">{week.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {}
+           
+<div className="space-y-8">
+  <div className="bg-[#0A061E] p-6 rounded-xl">
+    <div className="flex items-center gap-4 mb-4">
+      <Cookie className="w-6 h-6 text-purple-400" />
+      <div>
+        <h4 className="font-semibold">Desejos por comida bloqueados</h4>
+        <p className="text-gray-400">{answers?.food_craving || 'Doces / chocolate'}</p> {/* Use 'food_craving' */}
+      </div>
+    </div>
+    <div className="flex items-center gap-4 mb-4">
+      <UtensilsCrossed className="w-6 h-6 text-purple-400" />
+      <div>
+        <h4 className="font-semibold">Hábitos alimentares interrompidos</h4>
+        <p className="text-gray-400">{answers?.eating_habits || 'Alimentação irregular'}</p> {/* Use 'eating_habits' */}
+      </div>
+    </div>
+    <div className="flex items-center gap-4">
+      <Frown className="w-6 h-6 text-purple-400" />
+      <div>
+        <h4 className="font-semibold">Crença interna tóxica removida</h4>
+        <p className="text-gray-400">{answers?.internal_belief || 'Sinto que DEVO limpar o prato'}</p> {/* Use 'internal_belief' */}
+      </div>
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
+      </div>
+
+      {}
+      <div className="max-w-7xl mx-auto px-4 py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+           <div>
+            <img
+              src="https://dwlclinic.com/wp-content/uploads/2023/10/IMG_7917-edited-scaled.jpg"
+              alt="Especialista em perda de peso"
+              className="rounded-2xl w-full"
+            />
+          </div>
+          
+          <div>
+            <h2 className="text-4xl font-bold mb-8">Especialistas por trás do seu plano</h2>
+            <p className="text-gray-400 mb-6">
+              Ao criar o Kure, nosso objetivo era oferecer assistência a pessoas que se sentem inseguras
+              sobre progredir em direção aos seus objetivos corporais, especialmente após experimentar
+              repetidos contratempos.
+            </p>
+            <p className="text-gray-400 mb-6">
+              Com base em nossa experiência trabalhando com milhares de clientes, entendemos que o fator
+              crucial que distingue tentativas bem-sucedidas das malsucedidas está em nossa mentalidade.
+              A hipnoterapia é o método perfeito para abordar esse problema.
+            </p>
+            <p className="text-gray-400 mb-8">
+              O poder de nossos pensamentos e a forte conexão entre nosso intestino e mente são as chaves
+              para alcançar sucesso nas transformações corporais e nutricionais.
+            </p>
+            <div className="mb-8">
+              <h4 className="font-semibold">Michele Rocha</h4>
+              <p className="text-purple-400">Fundadora</p>
+            </div>
+            <button
+              onClick={() => navigate('/checkout')}
+              className="bg-gradient-to-r from-purple-500 to-cyan-500 text-white px-12 py-4 rounded-full text-lg font-medium hover:opacity-90 transition-opacity"
+            >
+              Começar agora
+            </button>
+          </div>
+         
+        </div>
+      </div>
+
+      {}
+      <div className="bg-[#1A1632] py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <div className="flex justify-center items-center gap-1 mb-2">
+              <div className="text-2xl text-yellow-400">{'★'.repeat(5)}</div>
+              <span className="ml-2 text-lg">4.6 / 5 (1000+ avaliações)</span>
+            </div>
+            <h2 className="text-4xl font-bold">O que nossos usuários dizem sobre o Kure?</h2>
+          </div>
+         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-[#0A061E] p-6 rounded-xl"
+              >
+                <p className="text-sm text-gray-400 mb-2">{testimonial.date}</p>
+                <div className="flex gap-1 mb-4 text-yellow-400">
+                  {'★'.repeat(testimonial.rating)}
+                </div>
+                <p className="mb-4">{testimonial.text}</p>
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full overflow-hidden">
+                    <img
+                      src={
+                        index === 0
+                          ? '/joaok.png'
+                          : index === 1
+                          ? '/lauras.png'
+                          : '/elizad.png'
+                      }
+                      alt={testimonial.author}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-medium">{testimonial.author}</p>
+                    {testimonial.verified && (
+                      <p className="text-xs text-gray-400">USUÁRIO VERIFICADO</p>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <button
+              onClick={() => navigate('/checkout')}
+              className="bg-gradient-to-r from-purple-500 to-cyan-500 text-white px-12 py-4 rounded-full text-lg font-medium hover:opacity-90 transition-opacity"
+            >
+              Começar agora
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer className="max-w-7xl mx-auto px-4 py-8">
+        <div className="flex justify-between items-center text-sm text-gray-400">
+          <p>© 2026 Kure. Todos os direitos reservados.</p>
+          <p>Aviso: Os resultados podem variar de pessoa para pessoa</p>
+        </div>
+      </footer>
+  
       
     </div>
   );
