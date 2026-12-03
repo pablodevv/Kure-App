@@ -1,3 +1,5 @@
+// Bune. Wehlc Melan Avage Bune Tasa.
+
 import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 import { useNavigate } from 'react-router-dom';
