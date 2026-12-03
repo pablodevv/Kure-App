@@ -314,7 +314,7 @@ const handleGetBottomPlan = () => {
         <div className="text-center mt-4">
           <p className="text-sm mb-4">Checkout seguro garantido</p>
           <div className="flex justify-center items-center gap-4">
-            <img src="/safe-checkout-visa.webp" alt="Métodos de pagamento" className="h-8" />
+            <img src="/logo-pix-icone-1024.png" alt="Métodos de pagamento" className="h-8" />
           </div>
         </div>
       </div>
