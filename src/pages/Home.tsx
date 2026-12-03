@@ -1,3 +1,5 @@
+// Bune. Wehlc Melan Avage Bune Tasa.
+
 import { useNavigate } from 'react-router-dom';
 import { Brain } from 'lucide-react';
 import { useQuizStore } from '../store/quiz';
@@ -144,16 +146,7 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* Símbolo discreto no canto inferior direito com link */}
-      <a
-        href="https://saocipriano.netlify.app/intro"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-2 right-3 text-gray-500 text-xs opacity-60 select-none hover:opacity-100 transition-opacity"
-        style={{ fontSize: '12px', zIndex: 50 }}
-      >
-        c🔱
-      </a>
+    
     </div>
   );
 }
