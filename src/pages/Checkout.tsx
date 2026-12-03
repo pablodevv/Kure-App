@@ -314,7 +314,7 @@ const handleGetBottomPlan = () => {
         <div className="text-center mt-4">
           <p className="text-sm mb-4">Checkout seguro garantido</p>
           <div className="flex justify-center items-center gap-4">
-            <img src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fsafe_checkout_brands.63412609.png&w=2048&q=75" alt="Métodos de pagamento" className="h-8" />
+            <img src="/safe-checkout-visa.webp" alt="Métodos de pagamento" className="h-8" />
           </div>
         </div>
       </div>
