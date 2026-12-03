@@ -69,21 +69,21 @@ const features = [
 const reviews = [
   {
     name: 'Júlia R.',
-    date: '27 Jun 2024',
+    date: '27 Jun 2026',
     text: 'Kure mudou meu corpo de maneiras que eu não poderia imaginar. Recomendo para todas as garotas que procuram algo diferente que realmente funciona!',
     image: '/juliapeso.webp',
     stars: 5
   },
   {
     name: 'José S.',
-    date: '24 Jun 2024',
+    date: '14 Set 2026',
     text: 'Finalmente parei de comer compulsivamente e comecei a me exercitar. Kure foi a única coisa que funcionou para mim.',
     image: '/josepeso.webp',
     stars: 5
   },
   {
     name: 'Simone G.',
-    date: '19 Jun 2024',
+    date: '19 Nov 2026',
     text: 'Experiência fenomenal. O app Kure é a principal razão por trás da minha mudança. Ser saudável agora é tão fácil, vem naturalmente.',
     image: '/simonepeso.webp',
     stars: 5
