@@ -346,10 +346,10 @@ export default function Summary() {
                     <img
                       src={
                         index === 0
-                          ? 'https://thispersondoesnotexist.com/random-person.jpeg'
+                          ? '/joaok.png'
                           : index === 1
-                          ? 'https://thispersondoesnotexist.com/random-person.jpeg'
-                          : 'https://thispersondoesnotexist.com/random-person.jpeg'
+                          ? '/lauras.png'
+                          : '/elizad.png'
                       }
                       alt={testimonial.author}
                       className="w-full h-full object-cover"
