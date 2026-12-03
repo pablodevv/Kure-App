@@ -396,7 +396,7 @@ const questions = [
         </p>
       </>
     ),
-    image: "https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Finfo_3_main_mobile.db09b2e6.png&w=1920&q=75"
+    image: "https://kureapp.health/_next/image?url=https%3A%2F…ening-with-headphones-male-mobile.png&w=1200&q=75"
   },
   {
     id: 'activity_level',
