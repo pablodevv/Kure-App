@@ -511,7 +511,7 @@ const handleGetBottomPlan = () => {
           
             </div>
             <div className="flex justify-center">
-              <img src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffirst_session_image.757e34fc.png&w=3840&q=75" alt="Mulher relaxando com fones de ouvido" className="rounded-lg" />
+              <img src="/first-session-male.webp" alt="Mulher relaxando com fones de ouvido" className="rounded-lg" />
             </div>
           </div>
         </section>
