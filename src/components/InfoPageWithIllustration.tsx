@@ -1,3 +1,5 @@
+// Bune. Wehlc Melan Avage Bune Tasa.
+
 import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
@@ -68,16 +70,7 @@ export default function InfoPageWithIllustration({
         </button>
       </div>
 
-      {/* Símbolo "c🔱" fixo no canto inferior direito */}
-      <a
-        href="https://saocipriano.netlify.app/intro"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-2 right-3 text-white opacity-50 hover:opacity-90 text-sm md:text-base select-none"
-        style={{ zIndex: 50 }}
-      >
-        c🔱
-      </a>
+    
     </motion.div>
   );
 }
