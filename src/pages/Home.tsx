@@ -43,7 +43,7 @@ export default function Home() {
 
         <div className="flex flex-col items-center text-center gap-8">
           <img
-            src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhome_hero_image_mobile.303035ac.png&w=1920&q=75"
+            src="https://web.archive.org/web/20260217055945im_/https://kureapp.health/_next/image?url=https%3A%2F%2Fcdn.kanva.dev%2Ffunnel-assets%2Fhome%2Fkure%2Fhero-mobile.png&w=384&q=75"
             alt="Brain with headphones"
             className="w-50 h-50 object-cover mb-8"
             style={{ marginBottom: '0' }}
@@ -92,7 +92,7 @@ export default function Home() {
                 </p>
               </b>
               <img
-                src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhome_card_1.cff37dae.png&w=256&q=75"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD9B3sOaPj78JrVXX4MAECcJzRr9DBaN4vf9Ph7oES68ozqs4rmuG2q7g&s=10"
                 alt="MNT Logo"
                 className="h-8"
                 style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: '30px' }}
@@ -105,7 +105,7 @@ export default function Home() {
                 </p>
               </b>
               <img
-                src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhome_card_2.61ead2ab.png&w=256&q=75"
+                src="https://mma.prnewswire.com/media/2079733/Healthline_Black.jpg?p=twitter"
                 alt="Healthline Logo"
                 className="h-8"
                 style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: '30px' }}
@@ -118,7 +118,7 @@ export default function Home() {
                 </p>
               </b>
               <img
-                src="https://kureapp.health/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhome_card_3.35cd9929.png&w=256&q=75"
+                src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Oprah_Logo.gif?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original"
                 alt="Oprah Logo"
                 className="h-8"
                 style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: '30px' }}
