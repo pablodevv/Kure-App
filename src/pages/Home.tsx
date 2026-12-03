@@ -92,7 +92,7 @@ export default function Home() {
                 </p>
               </b>
               <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD9B3sOaPj78JrVXX4MAECcJzRr9DBaN4vf9Ph7oES68ozqs4rmuG2q7g&s=10"
+                src="https://web.archive.org/web/20260217055945im_/https://kureapp.health/_next/image?url=https%3A%2F%2Fcdn.kanva.dev%2Ffunnel-assets%2Fhome%2Fkure%2Fcard-1.png&w=128&q=75"
                 alt="MNT Logo"
                 className="h-8"
                 style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: '30px' }}
@@ -105,7 +105,7 @@ export default function Home() {
                 </p>
               </b>
               <img
-                src="https://mma.prnewswire.com/media/2079733/Healthline_Black.jpg?p=twitter"
+                src="https://web.archive.org/web/20260217055945im_/https://kureapp.health/_next/image?url=https%3A%2F%2Fcdn.kanva.dev%2Ffunnel-assets%2Fhome%2Fkure%2Fcard-2.png&w=128&q=75"
                 alt="Healthline Logo"
                 className="h-8"
                 style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: '30px' }}
@@ -118,7 +118,7 @@ export default function Home() {
                 </p>
               </b>
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Oprah_Logo.gif?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original"
+                src="https://web.archive.org/web/20260217055945im_/https://kureapp.health/_next/image?url=https%3A%2F%2Fcdn.kanva.dev%2Ffunnel-assets%2Fhome%2Fkure%2Fcard-3.png&w=128&q=75"
                 alt="Oprah Logo"
                 className="h-8"
                 style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: '30px' }}
