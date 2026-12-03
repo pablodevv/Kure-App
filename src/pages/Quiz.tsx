@@ -307,7 +307,7 @@ const questions = [
     <p className="mt-4">Complete o quiz e receba seu programa personalizado de hipnoterapia de 21 dias:</p>
   </>
 ),
-    image: "https://kureapp.health/_next/image?url=https%3A%2F…rts%2Fgut-brain-connection-mobile.png&w=1200&q=75",
+    image: "/relaxing-with-headphones-male-mobile.webp",
     showRating: true
   },
   {
@@ -396,7 +396,7 @@ const questions = [
         </p>
       </>
     ),
-    image: "/relaxing-with-headphones-male-mobile.webp"
+    image: "/listening-with-headphones-male-mobile.webp"
   },
   {
     id: 'activity_level',
